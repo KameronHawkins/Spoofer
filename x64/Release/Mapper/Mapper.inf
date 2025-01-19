@@ -1,0 +1,62 @@
+;
+; Mapper.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System ; TODO: specify appropriate Class
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318} ; TODO: specify appropriate ClassGuid
+Provider    = %ManufacturerName%
+CatalogFile = Mapper.cat
+DriverVer = 01/14/2025,21.26.42.6
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+Mapper.sys = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NTamd64.10.0...16299]
+%Mapper.DeviceDesc% = Mapper_Device, Root\Mapper ; TODO: edit hw-id
+
+[Mapper_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+Mapper.sys
+
+;-------------- Service installation
+[Mapper_Device.NT.Services]
+AddService = Mapper,%SPSVCINST_ASSOCSERVICE%, Mapper_Service_Inst
+
+; -------------- Mapper driver install sections
+[Mapper_Service_Inst]
+DisplayName    = %Mapper.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\Mapper.sys
+
+[Mapper_Device.NT.Wdf]
+KmdfService = Mapper, Mapper_wdfsect
+
+[Mapper_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName = "Global Vista Ventures"
+DiskName = "Global Vista Ventures Installation Disk"
+Mapper.DeviceDesc = "Global Vista Ventures Device"
+Mapper.SVCDESC = "Global Vista Ventures Service"

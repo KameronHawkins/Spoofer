@@ -1,0 +1,10 @@
+﻿.vs/Mapper/v17/ipch
+*.suo
+.vs/Mapper/v17
+Mapper/x64/Debug/Mapper.tlog
+Mapper/x64/Debug
+Mapper/x64/Release/Mapper.tlog
+*.obj
+*.log
+*.res
+*.recipe
