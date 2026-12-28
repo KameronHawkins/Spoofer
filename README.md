@@ -1,10 +1,10 @@
 # Kernel HWID Spoofer
 
-A Windows kernel driver project originally set up to look at hardware identification and anti-cheat behaviour.
+A Windows kernel driver project originally set up to look at hardware identification and anti-cheat behavior.
 
 This project looks at how software can get hardware IDS via the Windows interfaces and how changing the responses from those interfaces will impact the data that's available to applications.
 
->Status: Experimental and discontinued. Not been tested since 2025.
+>Status: Experimental and discontinued. Not been tested since 2024.
 
 ## Background
 
@@ -12,7 +12,7 @@ This whole project actually started as a way for me to get my head around revers
 
 Creating this driver was a massive learning curve. It taught me a huge amount about Windows internals, kernel memory management, driver dispatch routines, I/O request handling and just how much information Windows gathers about your machine.
 
-It also gave me a much better understanding of how an anti-cheat can use a multitude of hardware identifiers to fingerprint a particular machine, resulting in what is pretty much universally known as a Hardware ID ban.
+It also gave me a much better understanding of how an anti-cheat can grab ALOT of hardware identifiers for fingerprints.
 
 ## Features
 
@@ -119,13 +119,11 @@ During the course of my investigation I saw requests containing the following in
 
 ## My Contributions
 
-This project was initially based on SKLib which was a good starting point for getting to grips with hardware ID and Windows kernel development.
+This project was initially based on SKLib which was a good starting point for getting to understand the inner workings with HWID.
 
-Although the fundamental concepts are similar my implementation took a rather different route and used a stand alone kernel driver.
+Although the fundamental concepts are similar my implementation took a rather different route and used a stand alone kernel driver rather than a HV.
 
 During my testing on Windows 11 24H2 I came across a number of oddities with the original implementation, particularly around network adapters and volume ids.
-
-This got me to go and look at those components in isolation and build my own implementations.
 
 Some of the areas I worked on include:
 
